@@ -7,7 +7,7 @@ export default function Sidebar({ items, role }) {
   const isSuperAdmin = role === "superadmin";
 
   return (
-    <aside className="w-full px-4 py-4 text-white lg:min-h-screen lg:w-[290px] lg:py-6">
+    <aside className="w-full px-4 py-4 text-white lg:min-h-screen lg:w-[290px] lg:py-6 h-[98vh] fixed">
       <div className={`flex h-full flex-col rounded-[34px] px-5 py-6 shadow-soft ${
         isSuperAdmin
           ? "bg-[linear-gradient(180deg,#2A2417_0%,#2E4A37_100%)]"

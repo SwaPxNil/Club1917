@@ -77,6 +77,11 @@ export default function CoachesScreen({ navigation }) {
         const numericRating = Number(
           coach?.rating ?? coach?.average_rating ?? coach?.avg_rating ?? 0
         );
+        const lessonTitles = Array.isArray(coach?.lessons)
+          ? coach.lessons
+              .map((lesson) => (typeof lesson?.title === "string" ? lesson.title.trim() : ""))
+              .filter(Boolean)
+          : [];
 
         return {
         id: coach?._id,
@@ -88,6 +93,7 @@ export default function CoachesScreen({ navigation }) {
           coach?.bio ||
           coach?.speciality ||
           "Tap to view this coach's full profile and lesson options.",
+        lessonTitles,
         rating: Number.isFinite(numericRating) ? numericRating : 0,
         status:
           Array.isArray(coach?.availability_slots) && coach.availability_slots.length > 0
@@ -98,9 +104,19 @@ export default function CoachesScreen({ navigation }) {
     })
     : [];
 
-  const filtered = coaches.filter((c) =>
-    c.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filtered = coaches.filter((coach) => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return true;
+    }
+
+    const nameMatch = coach.name.toLowerCase().includes(query);
+    const lessonMatch = Array.isArray(coach.lessonTitles)
+      ? coach.lessonTitles.some((title) => title.toLowerCase().includes(query))
+      : false;
+
+    return nameMatch || lessonMatch;
+  });
 
   const topRated = [...filtered].sort((a, b) => b.rating - a.rating);
   const available = filtered.filter((c) => c.status === "available");
@@ -154,7 +170,7 @@ export default function CoachesScreen({ navigation }) {
       <View style={[styles.searchRow, { marginHorizontal: width * 0.05 }]}>
         <Ionicons name="search-outline" size={20} color={theme.textSecondary} />
         <TextInput
-          placeholder="Search"
+          placeholder="Search coach or lesson"
           placeholderTextColor={theme.textSecondary}
           value={searchQuery}
           onChangeText={setSearchQuery}

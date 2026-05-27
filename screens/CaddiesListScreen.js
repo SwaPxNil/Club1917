@@ -18,6 +18,10 @@ export default function CaddiesListScreen({ navigation, route }) {
   const { theme, mode } = useTheme();
   const { width } = useWindowDimensions();
   const [searchQuery, setSearchQuery] = useState("");
+  const cardTextPrimary = theme.mode === "light" ? "#F7F4EA" : theme.textPrimary;
+  const cardTextSecondary =
+    theme.mode === "light" ? "rgba(247,244,234,0.82)" : theme.textSecondary;
+  const cardAccent = theme.mode === "light" ? "#DDE86A" : "#FAFF5D";
 
   const title = route?.params?.title || "ALL CADDIES";
   const caddies = Array.isArray(route?.params?.caddies) ? route.params.caddies : [];
@@ -45,7 +49,10 @@ export default function CaddiesListScreen({ navigation, route }) {
 
         <View style={styles.contentBlock}>
           <View style={styles.topRow}>
-            <Text numberOfLines={1} style={[styles.caddieName, { color: theme.textPrimary }]}>
+            <Text
+              numberOfLines={1}
+              style={[styles.caddieName, { color: cardTextPrimary }]}
+            >
               {item.name}
             </Text>
             <View style={styles.ratingBadge}>
@@ -54,15 +61,15 @@ export default function CaddiesListScreen({ navigation, route }) {
             </View>
           </View>
 
-          <Text numberOfLines={1} style={[styles.metaLine, { color: theme.accent }]}>
+          <Text numberOfLines={1} style={[styles.metaLine, { color: cardAccent }]}>
             {item.courseName}
           </Text>
 
-          <Text numberOfLines={1} style={[styles.metaLine, { color: "#FAFF5D" }]}>
+          <Text numberOfLines={1} style={[styles.metaLine, { color: cardAccent }]}>
             {item.matches} • {item.experience}
           </Text>
 
-          <Text numberOfLines={3} style={[styles.description, { color: theme.textSecondary }]}>
+          <Text numberOfLines={3} style={[styles.description, { color: cardTextSecondary }]}>
             {item.description}
           </Text>
         </View>
@@ -173,6 +180,9 @@ const styles = StyleSheet.create({
     fontFamily: "Bebas",
     fontSize: 24,
     marginRight: 8,
+    textShadowColor: "rgba(0,0,0,0.45)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 2,
   },
   ratingBadge: {
     flexDirection: "row",
@@ -192,12 +202,18 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontFamily: "Abel",
     fontSize: 15,
+    textShadowColor: "rgba(0,0,0,0.3)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 1,
   },
   description: {
     marginTop: 6,
     fontFamily: "Abel",
     fontSize: 15,
     lineHeight: 20,
+    textShadowColor: "rgba(0,0,0,0.28)",
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 1,
   },
   emptyText: {
     marginTop: 28,
